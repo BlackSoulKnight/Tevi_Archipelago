@@ -1,10 +1,10 @@
 """This module represents option defintions for Tevi"""
 from dataclasses import dataclass
 
-from Options import PerGameCommonOptions, Choice, Toggle, Range,DeathLink,ItemSet,OptionSet
+from Options import PerGameCommonOptions, Choice, Toggle, Range,DeathLink,ItemSet,OptionSet,Removed
 
 
-class OpenMorose(Toggle):
+class OpenMorose(Removed):
     """Depricated Option"""
     display_name = "Open Morose (not in use)"
 
@@ -211,15 +211,15 @@ class ExcludeUpgradeCraft(Toggle):
     """
     display_name = "Exclude Upgrade Crafting"
 
-class PopupProgression(Toggle):
+class PopupProgression(Removed):
     """Receiving a progression item triggers a Popup"""
     display_name = "Popup Progression"
 
-class PopupBadge(Toggle):
+class PopupBadge(Removed):
     """Receiving a badge triggers a Popup"""
     display_name = "Popup Badge"
 
-class PopupAll(Toggle):
+class PopupAll(Removed):
     """Receiving an item triggers a Popup"""
     display_name = "Popup Everything"
 
@@ -233,7 +233,6 @@ class pre_release_option_1(Toggle):
 class TeviOptions(PerGameCommonOptions):
     """Tevi Options Definition"""
     traverse_mode: TraveseMode
-    open_morose: OpenMorose
     randomize_knife: RandomizeKnife
     randomize_orb: RandomizeOrb
     randomize_item_upgrade: RandomizedItemUpgrades
@@ -264,17 +263,13 @@ class TeviOptions(PerGameCommonOptions):
     excludeUpgradeCraft:ExcludeUpgradeCraft
     excludeArcade:ExcludeArcade
     excludeTraps:ExcludeTraps
-    
-    popupAll:PopupAll
-    popupProgression:PopupProgression
-    popupBadge:PopupBadge
+
 
     alphaFeature1:pre_release_option_1
 
     def getOptions(self):
         return {
             "traverse_mode":self.traverse_mode.value,
-            "open_morose":self.open_morose.value,
             "randomize_knife":self.randomize_knife.value,
             "randomize_orb":self.randomize_orb.value,
             "randomize_item_upgrade":self.randomize_item_upgrade.value,
@@ -301,9 +296,6 @@ class TeviOptions(PerGameCommonOptions):
             "excludeUpgradeCraft":self.excludeUpgradeCraft.value,
             "excludeArcade":self.excludeArcade.value,
             "excludeTraps":self.excludeTraps.value,
-            "popupAll":self.popupAll.value,
-            "popupProgression":self.popupProgression.value,
-            "popupBadge":self.popupBadge.value,
             "alphaFeature1":self.alphaFeature1.value,
             "start_inventory":self.start_inventory.value,
         }
