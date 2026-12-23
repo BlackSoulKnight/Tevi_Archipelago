@@ -302,7 +302,8 @@ class TeviWorld(World):
                 food_weights.append(v.weight)
             result += self.random.choices(food_list, food_weights, k=leftover)
         return result
-        
+
+
     @staticmethod
     def interpret_slot_data(slot_data: Dict[str, Any]) -> Dict[str, Any]:
         # returning slot_data so it regens, giving it back in multiworld.re_gen_passthrough
@@ -310,14 +311,16 @@ class TeviWorld(World):
         return slot_data   
     
     tracker_world = {
-    "map_page_maps": ["maps/maps.jsonc"],
-    "map_page_locations": [
-        "locations/locations.jsonc"
-],
-    "map_page_setting_key": f"Slot:-1:currentMap",
-    "map_page_index": ut_stuff.map_page_index,
-    "external_pack_key": "ut_poptracker_path",
-    "poptracker_name_mapping": ut_stuff.poptracker_data
-}
+        "map_page_maps": ["maps/maps.jsonc"],
+        "map_page_locations": [
+            "locations/locations.jsonc"
+        ],
+        "map_page_setting_key": r"Slot:{player}:currentMap",
+        "map_page_index": ut_stuff.map_page_index,
+        "external_pack_key": "ut_poptracker_path",
+        "poptracker_name_mapping": ut_stuff.poptracker_data,
+        "location_setting_key": r"Slot:{player}:currentRoom",
+        "location_icon_coords": ut_stuff.location_icon_coords
+    }
 
 
