@@ -140,6 +140,9 @@ class TeviWorld(World):
             item_pool += [self.create_item(name) for name in item_list]
         self.multiworld.itempool += item_pool
 
+    def get_filler_item_name(self) -> str:
+        return self.get_filler_items()[0]
+
     def itempool_potions(self):
         self.item_quantities["Kiwi Bunny Potion"] = 16
         self.item_quantities["Blueberry Bunny Potion"] = 16
